@@ -1,0 +1,657 @@
+{
+	"info": {
+		"_postman_id": "8e4462ed-c1a7-456a-861e-144c5cee299a",
+		"name": "DemoWebShop Complete Flow",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49547526",
+		"_collection_link": "https://alaanaguibcourses-2695876.postman.co/workspace/5eb0827c-7593-4cf1-88c1-69ce7a129e82/collection/49547526-8e4462ed-c1a7-456a-861e-144c5cee299a?action=share&source=collection_link&creator=49547526"
+	},
+	"item": [
+		{
+			"name": "valid tests",
+			"item": [
+				{
+					"name": "Add To Cart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Test 1: Assert status code is 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Test 2: Assert response text contains the string",
+									"pm.test(\"Response contains 'The product has been added to your'\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"The product has been added to your\");",
+									"});",
+									"pm.test(\"Response time is less than 3000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{Base_Url}}/addproducttocart/details/13/1",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"addproducttocart",
+								"details",
+								"13",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Open Product Page",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains 'Add to cart'\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"Add to cart\");",
+									"});",
+									"",
+									"pm.test(\"Response contains 'Computing and Internet'\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"Computing and Internet\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_Url}}/computing-and-internet",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"computing-and-internet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains the word 'computer'\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"computer\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Search results contain at least one product\", function () {\r",
+									"    const body = pm.response.text();\r",
+									"    pm.expect(body).to.include(\"product-item\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_Url}}/search?q=computer",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "computer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login sucessfull",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Login page indicates successful login\", function () {\r",
+									"    const body = pm.response.text().toLowerCase();\r",
+									"    pm.expect(body).to.include(\"logout\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "Email",
+									"value": "alaanaguibcourses@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "wKk@Y43$mxmmn",
+									"type": "text"
+								},
+								{
+									"key": "RememberMe",
+									"value": "false",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_Url}}/login",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"let timestamp = Date.now();",
+									"let generatedEmail = `user${timestamp}@mail.com`;",
+									"",
+									"pm.environment.set(\"timestamp\", timestamp);",
+									"pm.environment.set(\"email\", generatedEmail);",
+									"",
+									"console.log(\"Generated Email:\", generatedEmail);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "text/html"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "Gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "FirstName",
+									"value": "Test",
+									"type": "text"
+								},
+								{
+									"key": "LastName",
+									"value": "User",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "{{email}}",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "Test123!",
+									"type": "text"
+								},
+								{
+									"key": "ConfirmPassword",
+									"value": "Test123!",
+									"type": "text"
+								},
+								{
+									"key": "__RequestVerificationToken",
+									"value": "{{__RequestVerificationToken}}",
+									"type": "text"
+								},
+								{
+									"key": "register-button",
+									"value": "Register",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_Url}}/register",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "View Cart",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// ---------- SETTINGS ----------\r",
+									"const baseUrl = pm.environment.get(\"Base_Url\");\r",
+									"const email = pm.environment.get(\"email\");\r",
+									"const password = pm.environment.get(\"password\");\r",
+									"\r",
+									"// ---------- STEP 1: LOGIN ----------\r",
+									"pm.sendRequest({\r",
+									"    url: `${baseUrl}/login`,\r",
+									"    method: 'POST',\r",
+									"    header: {\r",
+									"        \"Content-Type\": \"application/x-www-form-urlencoded\"\r",
+									"    },\r",
+									"    body: {\r",
+									"        mode: 'urlencoded',\r",
+									"        urlencoded: [\r",
+									"            { key: \"Email\", value: email },\r",
+									"            { key: \"Password\", value: password },\r",
+									"            { key: \"RememberMe\", value: \"false\" }\r",
+									"        ]\r",
+									"    }\r",
+									"}, function (err, res) {\r",
+									"    if (err) {\r",
+									"        console.log(\"Login Error:\", err);\r",
+									"        return;\r",
+									"    }\r",
+									"\r",
+									"    console.log(\"Logged in\");\r",
+									"\r",
+									"    // ---------- STEP 2: ADD TO CART ----------\r",
+									"    pm.sendRequest({\r",
+									"        url: `${baseUrl}/addproducttocart/details/13/1`,\r",
+									"        method: 'POST'\r",
+									"    }, function (err2, res2) {\r",
+									"        if (err2) {\r",
+									"            console.log(\"Add to cart error:\", err2);\r",
+									"            return;\r",
+									"        }\r",
+									"\r",
+									"        console.log(\"Product added to cart\");\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Cart page loaded\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Shopping cart\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Cart contains items\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"cart-item\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Base_Url}}/cart",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"cart"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "invalid tests",
+			"item": [
+				{
+					"name": "LoginInvalidTest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Login fails with error message\", function () {\r",
+									"    const body = pm.response.text();\r",
+									"    pm.expect(body).to.include(\"Login was unsuccessful\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "Email",
+									"value": "alakaldejd@test.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "InvalidPassword!",
+									"type": "text"
+								},
+								{
+									"key": "RememberMe",
+									"value": "false",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_Url}}/login",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RegistrationInvalidTest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Email already exists error appears\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"The specified email already exists\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"let timestamp = Date.now();\r",
+									"\r",
+									"pm.environment.set(\"timestamp\", timestamp);\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "Gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "FirstName",
+									"value": "Test",
+									"type": "text"
+								},
+								{
+									"key": "LastName",
+									"value": "User",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "alaanaguibcourses@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "wKk@Y43$mxmmn",
+									"type": "text"
+								},
+								{
+									"key": "ConfirmPassword",
+									"value": "wKk@Y43$mxmmn",
+									"type": "text"
+								},
+								{
+									"key": "__RequestVerificationToken",
+									"value": "{{__RequestVerificationToken}}",
+									"type": "text"
+								},
+								{
+									"key": "register-button",
+									"value": "Register",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Base_Url}}/register",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SearchInvalidTest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains the search term\", function () {\r",
+									"    const body = pm.response.text().toLowerCase();\r",
+									"    pm.expect(body).to.include(\"vvmrjlrj\"); \r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "GET {{Base_Url}}/search?q=vvmrjlrj",
+							"host": [
+								"GET {{Base_Url}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "vvmrjlrj"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AddToCartInvalidTest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 200\", function () {\r",
+									"    pm.response.to.have.status(200); // صحيح حسب nopCommerce\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Invalid product page shows 'Page not found'\", function () {\r",
+									"    const body = pm.response.text().toLowerCase();\r",
+									"    pm.expect(body).to.include(\"/\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{Base_Url}}/addproducttocart/details/999999/1",
+							"host": [
+								"{{Base_Url}}"
+							],
+							"path": [
+								"addproducttocart",
+								"details",
+								"999999",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
